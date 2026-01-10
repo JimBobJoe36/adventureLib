@@ -7,6 +7,28 @@ import os
 import keyboard
 from time import sleep
 
+def clear():
+    '''
+    Clears the terminal, allowing it to be easily read
+    '''
+    if os.name == "nt":
+        os.system("cls")
+    else:
+        os.system("clear")
+
+def selectFromList(items: list[str]) -> str:
+    '''
+    :param items: A list of strings.
+    :type items: list[str]
+    :return: The selected characteristic from a given list.
+    :rtype: str
+    '''
+    for index, item in enumerate(items):
+        print(f"[{index + 1}] {item}")
+    
+    characteristic = items[getInput(len(items)) - 1]
+    return characteristic
+
 class character():
     def __init__(self, name = "N/A", gender = "N/A", hairColor = "N/A", eyeColor = "N/A", skinColor = "N/A", height = "N/A"):
         # Traits
@@ -21,15 +43,6 @@ class character():
         self.strength = 0
         self.intellect = 0
         self.dexterity = 0
-
-def clear():
-    '''
-    Clears the terminal, allowing it to be easily read
-    '''
-    if os.name == "nt":
-        os.system("cls")
-    else:
-        os.system("clear")
 
 def getInput(options: int) -> int:
     '''
@@ -65,68 +78,39 @@ def createCharacter() -> object:
     skinColorsPossible = ["pale", "tan", "olive", "copper", "ebony"]
 
     creatingChar = character()
-    selector = 0
     # Name selection
     creatingChar.name = input("What shall your adventurer be named (first and last)? ")
     sleep(0.5)
+
     # Gender selection
     clear()
     print("Please select a gender:")
-    for i in gendersPossible:
-        print(f"[{selector + 1}] {gendersPossible[selector]}")
-        selector += 1
-
-    selector = 0
-    charGender = gendersPossible[getInput(len(gendersPossible)) - 1]
-    creatingChar.gender = charGender
+    creatingChar.gender = selectFromList(gendersPossible)
     sleep(1)
 
     # Eye color setup
     clear()
     print(f"Your gender is {creatingChar.gender}, and your eyes are...")
-    for i in eyeColorsPossible:
-        print(f"[{selector + 1}] {eyeColorsPossible[selector]}")
-        selector += 1
-
-    selector = 0
-    charEyes = eyeColorsPossible[getInput(len(eyeColorsPossible)) - 1]
-    creatingChar.eyeColor = charEyes
+    creatingChar.eyeColor = selectFromList(eyeColorsPossible)
     sleep(1)
 
     # Height setup
     clear()
     print(f"You are a {creatingChar.gender}, with {creatingChar.eyeColor} eyes, standing at a _______ height...")
-    for i in heightPossible:
-        print(f"[{selector + 1}] {heightPossible[selector]}")
-        selector += 1
 
-    selector = 0
-    charHeight = heightPossible[getInput(len(heightPossible)) - 1]
-    creatingChar.height = charHeight
+    creatingChar.height = selectFromList(heightPossible)
     sleep(1)
 
     # Hair setup
     clear()
     print(f"You are a {creatingChar.gender}, with {creatingChar.eyeColor} eyes, standing at a {creatingChar.height} height. Your hair color is...")
-    for i in hairColorsPossible:
-        print(f"[{selector + 1}] {hairColorsPossible[selector]}")
-        selector += 1
-
-    selector = 0
-    charHair = hairColorsPossible[getInput(len(hairColorsPossible)) - 1]
-    creatingChar.hairColor = charHair
+    creatingChar.hairColor = selectFromList(hairColorsPossible)
     sleep(1)
 
     # Skin Color
     clear()
     print(f"You are a {creatingChar.gender}, with {creatingChar.eyeColor} eyes, standing at a {creatingChar.height} height. Your hair color is {creatingChar.hairColor} with a(n) __________ skin color.")
-    for i in skinColorsPossible:
-        print(f"[{selector + 1}] {skinColorsPossible[selector]}")
-        selector += 1
-
-    selector = 0
-    charSkin = skinColorsPossible[getInput(len(skinColorsPossible)) - 1]
-    creatingChar.skinColor = charSkin
+    creatingChar.skinColor = selectFromList(skinColorsPossible)
     sleep(1)
     
     # Conclusion
