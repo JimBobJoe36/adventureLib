@@ -1,0 +1,2 @@
+DELETE ME! 
+This is the folder in which your program will save the file data from characters.

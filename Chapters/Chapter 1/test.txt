@@ -1,0 +1,4 @@
+You are {name}, a {gender} with {eyeColor} eyes.
+Your skin color is {skinColor}, and you stand at a {height} height.
+You are considered healthy, with a score of {health} health points.
+[END CHAPTER]

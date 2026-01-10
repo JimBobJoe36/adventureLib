@@ -1,0 +1,22 @@
+Naming conventions for variables in your story.
+If you want to change these, you can fix the hard-coded values in the function in adventureLib.py titled "pullChapter(chapter, char)"
+It is recommended to title your folders "Chapter [number]", but that is up to you. Folders are only necessary for games in which the story changes.
+
+---------------------------------
+TRAITS
+---------------------------------
+
+For names = {name}
+For gender = {gender}
+For hair color = {hairColor}
+For eye color = {eyeColor}
+For skin color = {skinColor}
+For height = {height}
+
+---------------------------------
+STATS
+---------------------------------
+For health = {health}
+For strength = {strength}
+For intellect = {intellect}
+For dexterity = {dexterity}
