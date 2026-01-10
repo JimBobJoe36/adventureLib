@@ -8,3 +8,5 @@ Basic file structure can be changed by editing adventureLib.py, but the base str
       /Characters (Saves)
       main.py
       adventureLib.py
+
+The file structure is included in this repository.
