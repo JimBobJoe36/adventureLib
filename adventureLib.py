@@ -30,6 +30,7 @@ def selectFromList(items: list[str]) -> str:
     
     choiceIndex = getInput(len(items)) - 1
     selection = items[choice]
+    return selection
 
 class character():
     def __init__(self, name = "N/A", gender = "N/A", hairColor = "N/A", eyeColor = "N/A", skinColor = "N/A", height = "N/A"):
@@ -278,3 +279,4 @@ def pullChapter(chapter: str, fileName: str, char: character):
         for line in lines: print(line)
     except FileNotFoundError as e:
         print(f"Could not open file: {e}")
+
