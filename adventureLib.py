@@ -29,7 +29,7 @@ def selectFromList(items: list[str]) -> str:
         print(f"[{index + 1}] {item}")
     
     choiceIndex = getInput(len(items)) - 1
-    selection = items[choice]
+    selection = items[choiceIndex]
     return selection
 
 class character():
@@ -279,4 +279,5 @@ def pullChapter(chapter: str, fileName: str, char: character):
         for line in lines: print(line)
     except FileNotFoundError as e:
         print(f"Could not open file: {e}")
+
 
